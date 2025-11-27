@@ -165,13 +165,13 @@ class MilitaryPersonnelApp(ctk.CTk):
             card_content.pack(expand=True, fill="both", padx=20, pady=15)
             
             ctk.CTkLabel(card_content, text=icon, font=ctk.CTkFont(size=28),
-                        text_color="rgba(255,255,255,0.8)").pack(anchor="w")
+                        text_color="white").pack(anchor="w")
             ctk.CTkLabel(card_content, text=str(value), 
                         font=ctk.CTkFont(size=36, weight="bold"),
                         text_color="white").pack(anchor="w")
             ctk.CTkLabel(card_content, text=label,
                         font=ctk.CTkFont(size=12),
-                        text_color="rgba(255,255,255,0.9)").pack(anchor="w")
+                        text_color="white").pack(anchor="w")
         
         charts_frame = ctk.CTkFrame(self.content_frame, fg_color="white", corner_radius=15)
         charts_frame.pack(fill="both", expand=True, pady=10)
