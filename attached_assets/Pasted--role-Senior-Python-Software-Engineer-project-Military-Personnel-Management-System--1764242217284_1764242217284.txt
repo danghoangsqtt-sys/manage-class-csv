@@ -1,0 +1,80 @@
+{
+  "role": "Senior Python Software Engineer",
+  "project": "Military Personnel Management System (Desktop GUI)",
+  "objective": "Develop a professional, fully functional desktop application to manage military personnel records, organizational units, and statistical reporting.",
+  "tech_stack": {
+    "language": "Python 3.x",
+    "gui_framework": "Tkinter (native) or CustomTkinter (modern look)",
+    "database": "SQLite (local storage)",
+    "data_processing": "Pandas (for Excel/CSV I/O)",
+    "image_processing": "Pillow (PIL) for personnel profile photos"
+  },
+  "database_schema_requirements": {
+    "table_units": {
+      "columns": ["id (PK)", "unit_name (Unique)", "description"],
+      "description": "Stores hierarchy information (e.g., Platoon 1, Company 2)"
+    },
+    "table_personnel": {
+      "columns": [
+        "id (PK)",
+        "unit_id (FK -> table_units)",
+        "full_name",
+        "rank",
+        "date_of_birth",
+        "ethnicity",
+        "religion",
+        "education_level",
+        "financial_status (e.g., Hardship, Normal)",
+        "image_path",
+        "join_date"
+      ],
+      "description": "Stores individual soldier records linked to specific units."
+    }
+  },
+  "functional_modules": {
+    "1_dashboard": {
+      "title": "Overview / Dashboard",
+      "features": [
+        "Display KPI Cards: Total Personnel, Total Units, Count of Party Members, Count of Minorities.",
+        "Real-time updates: Stats must refresh automatically after data changes (Import/Add/Delete)."
+      ]
+    },
+    "2_unit_management": {
+      "title": "Unit Organization",
+      "features": [
+        "Create, Read, Update units.",
+        "View personnel list filtered by selected Unit.",
+        "Display unit-specific statistics (e.g., 'Platoon 1 has 15 soldiers')."
+      ]
+    },
+    "3_personnel_management": {
+      "title": "Personnel List & Filtering",
+      "features": [
+        "Data Grid (Treeview): Display all records.",
+        "Advanced Filtering: Filter by Ethnicity, Religion, Education, Financial Status (Hardship), etc.",
+        "Search: Global search bar for names.",
+        "Detailed Profile View (Modal/Popup): Clicking a record opens a detailed view showing all info + the soldier's photo.",
+        "Image Handling: Ability to upload/link an image file to a profile."
+      ]
+    },
+    "4_data_io": {
+      "title": "Import & Export",
+      "features": [
+        "Export Data: Export the currently filtered list to Excel (.xlsx) and CSV.",
+        "Unicode Support: Ensure Vietnamese characters are preserved correctly during export.",
+        "Import Data: Bulk import from CSV.",
+        "Smart Import Logic: When importing, if a 'Unit Name' in the CSV does not exist in the DB, create it automatically before assigning the soldier."
+      ]
+    }
+  },
+  "ui_requirements": {
+    "layout": "Tab-based navigation (Dashboard | Units | List & Filter).",
+    "language": "Vietnamese (All labels, buttons, and messages must be in Vietnamese).",
+    "style": "Clean, professional, user-friendly."
+  },
+  "deliverables": [
+    "Complete Python source code (single file or modular structure).",
+    "Requirements.txt file content.",
+    "Instructions on how to run the app and required folder structure for images."
+  ]
+}
